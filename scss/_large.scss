@@ -1,0 +1,28 @@
+header, nav, main {
+    max-width: 960px;
+    margin: auto;
+}
+
+/* NAVIGATION STUFF GOES HERE  */
+
+
+/* --------------------------- CUSTOMER TESTIMONIALS --------------------------- */
+.parent {
+    section {
+        grid-template-columns: 200px 1fr;
+        column-gap: 8px;
+    }
+}// end parent
+
+
+/* --------------------------- MASKING IMAGES --------------------------- */
+.cards {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+
+    img:first-of-type {
+        height: 200px;
+        object-fit: cover;
+    }
+}// end cards
+

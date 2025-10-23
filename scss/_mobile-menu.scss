@@ -1,0 +1,80 @@
+/* --------------------------- NAVIGATION BUTTON --------------------------- */
+#btn {
+    border: none;
+    background-color: transparent;
+    font-size: 2rem;
+    color: $primaryColor;
+    padding: 0;
+    cursor: pointer;
+
+    // Hamburger icon (trigram for heaven)
+    &::before {
+        content: "\2630";
+    }
+
+    // Change to X when open
+    &.open::before {
+        content: "\2715";
+        font-size: 1.6rem;
+    }
+} // end button
+
+
+/* --------------------------- NAVIGATION MENU --------------------------- */
+nav {
+    ul {
+        background-color: $accentColor;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    a {
+        display: block;
+        padding: .8rem $gutter;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    // Wayfinding - active menu item
+    li.active {
+        background-color: $secondaryColor;
+    }
+
+    // Hover effect on menu items
+    li:hover {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    // Default state - menu is hidden
+    #nav {
+        height: 0;
+        overflow: hidden;
+    }
+
+    // Open state - menu is visible
+    #nav.open {
+        height: auto;
+    }
+
+    // Parent menu items with sub menus
+    li.parent > a::after {
+        content: " \25BC";
+        font-size: 0.75rem;
+        opacity: 0.5;
+        float: right;
+    }
+
+    // Sub menu styling
+    li.parent ul {
+        list-style-type: none;
+        padding-left: 0;
+        background-color: $primaryColor;
+        display: none;
+    }
+
+    // Show sub menu on hover/touch
+    li.parent:hover ul {
+        display: block;
+    }
+} // end nav

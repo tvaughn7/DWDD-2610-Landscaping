@@ -1,0 +1,117 @@
+/* NAVIGATION STUFF GOES HERE  */
+
+// Hide the hamburger button on medium+ screens
+#btn {
+    display: none;
+}
+
+nav {
+    ul {
+        background-color: $accentColor;
+        display: flex;
+        justify-content: space-evenly;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    // Primary navigation items
+    #nav > li {
+        border-right: 1px solid rgba(0, 0, 0, 0.3);
+        flex: 1;
+        text-align: center;
+
+        &:last-child {
+            border-right: none;
+        }
+    }
+
+    a {
+        display: block;
+        padding: .8rem $gutter;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    // Hover effect
+    li:hover {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    // Wayfinding - active menu item
+    li.active {
+        background-color: $darkColor;
+    }
+
+    // Parent menu items indicator
+    li.parent > a::after {
+        content: "\25BC";
+        font-size: 0.6rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-left: 0.35rem;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    // Sub menu styling
+    li.parent {
+        position: relative;
+
+        ul {
+            background-color: $primaryColor;
+            list-style-type: none;
+            padding-left: 0;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            z-index: 100;
+            display: none;
+        }
+
+        // Show sub menu on hover
+        &:hover ul {
+            display: block;
+        }
+
+        // Sub menu items
+        ul li {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+            text-align: left;
+
+            &:first-child {
+                border-top: none;
+            }
+        }
+    }
+} // end nav
+
+
+/* --------------------------- CUSTOMER TESTIMONIALS --------------------------- */
+.parent {
+    section {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        column-gap: 4px;
+        padding: 10px;
+    }
+}// end parent
+
+
+/* --------------------------- MASKING IMAGES --------------------------- */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+    section {
+        margin: 0;
+    }
+
+    img:first-of-type {
+        height: 250px;
+        object-fit: cover;
+    }
+}// end cards
+
